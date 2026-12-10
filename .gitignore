@@ -38,3 +38,7 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# user uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
