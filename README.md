@@ -1,38 +1,194 @@
-# CampusLoop
+<a id="top"></a>
 
-**Unified Campus Event Discovery, Registration & Attendance Infrastructure**
+<div align="center">
 
-CampusLoop is a full-stack, role-based campus operations platform built with **Next.js 16 (App Router)** and **Express + MongoDB**. It replaces scattered chat threads and manual spreadsheets with a single verifiable system of record for **Students**, **Organizers**, and **University Administrators**.
+<!-- TODO: Replace the emoji banner below with your custom logo, e.g. <img src="frontend/public/logo.svg" alt="CampusLoop Logo" width="88" /> -->
+<h1>🎓 CampusLoop</h1>
+
+<p><strong>Unified Campus Event Discovery, Registration &amp; Attendance Infrastructure</strong></p>
+
+<p>
+  <a href="https://campus-loop-x.netlify.app">Live Demo</a> •
+  <a href="https://campusloop-api-ftw3.onrender.com/api/health">API Health</a> •
+  <a href="#table-of-contents">Docs</a> •
+  <a href="https://github.com/Harshy-cmd/Campus-Loop/issues/new">Report Bug</a>
+</p>
+
+<p>
+  <a href="https://app.netlify.com/sites/campus-loop-x/deploys"><img src="https://img.shields.io/netlify/campus-loop-x?label=Netlify&logo=netlify" alt="Netlify Status" /></a>
+  <a href="https://campusloop-api-ftw3.onrender.com/api/health"><img src="https://img.shields.io/badge/Render-API%20Live-46E3B7?logo=render&logoColor=white" alt="Render API" /></a>
+  <img src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Node.js-20+-339933?logo=nodedotjs&logoColor=white" alt="Node.js 20+" />
+  <img src="https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white" alt="Express 4" />
+  <img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <!-- TODO: Update the license badge once you add a LICENSE file -->
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License" />
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" />
+  <a href="https://github.com/Harshy-cmd/Campus-Loop/commits/main"><img src="https://img.shields.io/github/last-commit/Harshy-cmd/Campus-Loop" alt="Last Commit" /></a>
+  <a href="https://github.com/Harshy-cmd/Campus-Loop/stargazers"><img src="https://img.shields.io/github/stars/Harshy-cmd/Campus-Loop?style=social" alt="GitHub Stars" /></a>
+</p>
+
+</div>
 
 ---
 
-## Table of Contents
-
-1. [System Architecture & Request Lifecycle](#system-architecture--request-lifecycle)
-2. [Design System: Cobalt Precision](#design-system-cobalt-precision)
-3. [Core Features & Internal Mechanics](#core-features--internal-mechanics)
-4. [Role-Based Portals & Frontend Routes (21 Pages)](#role-based-portals--frontend-routes-21-pages)
-5. [REST API Reference & Response Contract](#rest-api-reference--response-contract)
-6. [MongoDB Data Models & Indexes](#mongodb-data-models--indexes)
-7. [Repository Structure](#repository-structure)
-8. [Local Setup, Scripts & Demo Accounts](#local-setup-scripts--demo-accounts)
+CampusLoop is a full-stack, role-based campus operations platform built with **Next.js 16 (App Router)**, **Express 4**, and **MongoDB**. It replaces scattered chat threads and manual spreadsheets with a single verifiable system of record for **Students**, **Organizers**, and **University Administrators**.
 
 ---
 
-## System Architecture & Request Lifecycle
+## 🌐 Live Demo
 
-CampusLoop is cleanly split into two decoupled tiers: `frontend/` (Next.js 16 + Turbopack + Tailwind CSS v4 + GSAP + Lenis + Recharts) and `backend/` (Express 4 + Mongoose 8 + MongoDB).
+| Service | Platform | Live URL |
+|---|---|---|
+| **Web Application** | Netlify | [https://campus-loop-x.netlify.app](https://campus-loop-x.netlify.app) |
+| **REST API & Health Check** | Render | [https://campusloop-api-ftw3.onrender.com/api/health](https://campusloop-api-ftw3.onrender.com/api/health) |
+
+> [!NOTE]
+> **Cold-Start Behavior on Render Free Tier:** The backend API sleeps after ~15 minutes of inactivity. The first request after idle may take **30–60 seconds** while the instance wakes up.
+
+### Demo Accounts (For Demo Use Only)
+
+| Role | Email | Password | Capabilities |
+|---|---|---|---|
+| **Student** | `student@campusloop.edu` | `Student@1234` | Browse events, reserve seats, view history & notifications |
+| **Organizer** | `organizer@campusloop.edu` | `Organizer@1234` | Create/edit events, approve registrants, mark attendance, export CSV |
+| **Admin** | `admin@campusloop.edu` | `Admin@1234` | Provision organizers/admins, moderate & feature events, view analytics |
+
+> [!WARNING]
+> Demo credentials above are seeded by `backend/scripts/seed.js` for evaluation and local development only. Never use default passwords in a real production environment.
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 📸 Screenshots & Preview
+
+<!-- TODO: Capture screenshots and a short GIF demo, save them under docs/assets/ (or frontend/public/docs/), and replace the placeholder links below. -->
+
+<div align="center">
+  <!-- TODO: Replace with a real GIF recording of event discovery -> registration -> check-in -->
+  <p><em>🎬 Demo GIF Placeholder — <code>&lt;!-- TODO: Add docs/assets/demo.gif --&gt;</code></em></p>
+</div>
+
+<details open>
+<summary><strong>🖼️ Interface Gallery (Light, Dark, Role Portals &amp; Mobile Check-In)</strong></summary>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Landing Page (Light Mode)</strong><br />
+      <!-- TODO: Add screenshot -->
+      <code>&lt;!-- TODO: docs/assets/landing-light.png --&gt;</code>
+    </td>
+    <td align="center" width="50%">
+      <strong>Landing Page (Dark Mode)</strong><br />
+      <!-- TODO: Add screenshot -->
+      <code>&lt;!-- TODO: docs/assets/landing-dark.png --&gt;</code>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Student Dashboard</strong><br />
+      <!-- TODO: Add screenshot -->
+      <code>&lt;!-- TODO: docs/assets/student-dashboard.png --&gt;</code>
+    </td>
+    <td align="center" width="50%">
+      <strong>Organizer Dashboard &amp; Check-In</strong><br />
+      <!-- TODO: Add screenshot -->
+      <code>&lt;!-- TODO: docs/assets/organizer-dashboard.png --&gt;</code>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Admin Governance &amp; Analytics</strong><br />
+      <!-- TODO: Add screenshot -->
+      <code>&lt;!-- TODO: docs/assets/admin-analytics.png --&gt;</code>
+    </td>
+    <td align="center" width="50%">
+      <strong>Mobile Participant Check-In (&lt; md)</strong><br />
+      <!-- TODO: Add screenshot -->
+      <code>&lt;!-- TODO: docs/assets/mobile-checkin.png --&gt;</code>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 📑 Table of Contents
+
+1. [Why CampusLoop?](#-why-campusloop)
+2. [Feature Highlights by Role](#-feature-highlights-by-role)
+3. [Design System: Cobalt Precision](#-design-system-cobalt-precision)
+4. [Architecture & Data Flows](#-architecture--data-flows)
+5. [Tech Stack](#-tech-stack)
+6. [API, Routes, Models & Environment Reference](#-api-routes-models--environment-reference)
+7. [Quick Start (Local Development)](#-quick-start-local-development)
+8. [Deployment Guide (Netlify + Render + Atlas)](#-deployment-guide-netlify--render--atlas)
+9. [Troubleshooting](#-troubleshooting)
+10. [Repository Structure](#-repository-structure)
+11. [Security Architecture](#-security-architecture)
+12. [Roadmap, Contributing & License](#-roadmap-contributing--license)
+
+---
+
+## 💡 Why CampusLoop?
+
+| Campus Pain Point | How CampusLoop Solves It |
+|---|---|
+| **Scattered announcements** across chat groups and posters | Centralized, full-text searchable directory across **10 event categories** and department filters |
+| **Overbooked events** from Google Forms & manual sheets | **Atomic MongoDB seat reservation** (`$expr: { $lt: ['$registeredCount', '$capacity'] }`) guarantees zero overbooking under concurrent load |
+| **Unverified attendance** & messy check-in spreadsheets | One-tap **Present / Absent** check-in (responsive mobile cards on `< md`), real-time turnout gauges, and **RFC-escaped CSV export** |
+| **Unauthorized event publishing** | Strict **RBAC**: students self-register, while `organizer` and `admin` accounts are provisioned exclusively by administrators |
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## ✨ Feature Highlights by Role
+
+| Role | Core Capabilities |
+|---|---|
+| **🎓 Student** | • Discover events with full-text search, category/department filters, and pagination (`/events`)<br>• Check eligibility, schedule items, and live seat meters before one-click registration (`/events/[id]`)<br>• Manage active registrations, cancel seats, and track verified attendance history (`/dashboard/student/*`)<br>• Receive automated in-app notifications on registration and organizer broadcasts |
+| **📣 Organizer** | • Create and edit rich events with banner image uploads (`/upload`), schedules, capacity (`1..10000`), and approval toggles<br>• Monitor 6 KPIs, `Overall Attendance Rate` `RadialGauge`, and Cobalt-to-Cyan `Recharts` registration charts<br>• Approve/reject pending registrants, mark live `Present` / `Absent` attendance, and broadcast announcements<br>• Export participant rosters (`Name`, `USN`, `Email`, `Department`, `Year`, `Registration Status`, `Attendance`) as CSV |
+| **🛡️ University Admin** | • Provision `organizer` and `admin` accounts (`POST /api/users/organizers`) and toggle user `accountStatus` (`active` / `deactivated`)<br>• Moderate event submissions (`moderationStatus`), star flagship listings (`isFeatured`), and remove listings<br>• Track 8 platform KPIs, `Active Publication Ratio` gauge, monthly event creation, category distribution, and user growth charts |
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 🎨 Design System: Cobalt Precision
+
+CampusLoop implements the **Cobalt Precision** design system (`frontend/app/globals.css`, `frontend/app/layout.tsx`) with `next-themes` dual-mode support:
+
+- **Light Mode:** `#F7F8FC` paper canvas, `#FFFFFF` elevated surfaces, `#111827` primary ink, `#0048AA` / `#0B5FD8` Cobalt primary, `#06B6D4` Cyan accent.
+- **Dark Mode:** `#0B0F1A` deep navy canvas, `#111726` / `#161E30` layered surfaces, `#F1F5F9` ink, `#86A9FF` / `#0B5FD8` Cobalt, `#22D3EE` Cyan accent.
+- **Typography:** `Space Grotesk` (`--font-display`, `-0.02em` tight tracking) for headings, `IBM Plex Sans` (`--font-body`) for UI copy, and `JetBrains Mono` (`--font-outlier`, `tabular-nums`) for metrics, USNs, dates, and badges.
+- **Architectural Motifs:** `.chamfer-card` (`14px` 45° notch) and `.chamfer-sm` (`8px` notch) via `clip-path`, `24px` `.bg-dot-grid` background, `.hero-glow` radial illumination, `Lenis` + `GSAP` 12-section landing experience, and `DashboardShell.jsx` with a `⌘K` Command Palette.
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 🏗️ Architecture & Data Flows
+
+### 1. System Architecture
 
 ```mermaid
 flowchart LR
-  subgraph Client["Frontend (Next.js 16 · :3000)"]
+  subgraph Client["Frontend (Next.js 16 · Netlify)"]
     UI["App Router Pages & Cobalt UI"]
     AuthCtx["AuthContext + ProtectedRoute"]
     Axios["Axios Client (lib/api.js)"]
     UI --> AuthCtx --> Axios
   end
 
-  subgraph API["Backend (Express 4 · :5000)"]
+  subgraph API["Backend (Express 4 · Render)"]
     Sec["helmet · cors · cookieParser · sanitizeBody"]
     AuthMW["authenticate / optionalAuth / authorize"]
     Ctrl["Controllers + Zod / Model Validation"]
@@ -40,118 +196,140 @@ flowchart LR
     Sec --> AuthMW --> Ctrl --> Err
   end
 
-  subgraph DB["MongoDB (127.0.0.1:27017/campusloop)"]
+  subgraph DB["MongoDB Atlas (M0 · campusloop)"]
     Users[("User")]
     Events[("Event")]
     Regs[("Registration")]
     Notifs[("Notification")]
   end
 
-  Axios -- "HTTP JSON + Bearer / Cookie" --> Sec
+  Axios -- "HTTPS JSON + Bearer / Cookie" --> Sec
   Ctrl <-- "Mongoose Queries & Atomic Updates" --> DB
 ```
 
-### How the Frontend & Backend Connect and Respond
-1. **Session & Token Transport**:
-   - On `POST /api/auth/login` or `POST /api/auth/register`, the backend issues a signed JWT (`JWT_EXPIRES_IN=7d`) and returns it in the JSON payload while also setting an HTTP-only cookie (`campusloop_token`).
-   - `frontend/context/AuthContext.jsx` stores the token in `localStorage` (`campusloop_token`) and hydrates the user on mount via `GET /api/auth/me`.
-   - Every outgoing Axios request in `frontend/lib/api.js` (`withCredentials: true`) automatically attaches `Authorization: Bearer <token>` via a request interceptor.
-2. **Backend Middleware Pipeline (`backend/app.js`)**:
-   - `helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } })` hardens HTTP headers while allowing cross-origin banner/image loads from `/uploads`.
-   - `cors` validates `Origin` against the comma-separated `CLIENT_URL` allowlist (`http://localhost:3000` by default) with `credentials: true`.
-   - `express.json({ limit: '1mb' })` + `express.urlencoded({ extended: true, limit: '1mb' })` parse payloads safely.
-   - `cookieParser()` extracts cookies for `extractToken`.
-   - `sanitizeBody` (`backend/middleware/sanitize.js`) recursively strips keys starting with `$` or containing `.` (NoSQL injection protection) and trims all string values.
-3. **Standardized Response Envelope (`backend/utils/apiResponse.js`)**:
-   - **Success**: `{ "success": true, "message": "...", "data": { ... }, "meta": { ... } }` (`data` and `meta` omitted when `null`).
-   - **Error**: Handled centrally by `errorHandler` and `AppError`, returning `{ "success": false, "message": "...", "details": [...] }` with appropriate HTTP status codes (`400`, `401`, `403`, `404`, `409`, `429`).
+### 2. Request & Auth Lifecycle
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User
+  participant FE as "Next.js Frontend"
+  participant API as "Express API"
+  participant MW as "Middleware Pipeline"
+  participant DB as "MongoDB Atlas"
+
+  User->>FE: Submit login credentials
+  FE->>API: POST /api/auth/login (withCredentials: true)
+  API->>MW: helmet -> cors -> json(1mb) -> sanitizeBody -> rateLimit
+  MW->>DB: Find user + verify bcrypt passwordHash
+  DB-->>MW: Active user document
+  MW-->>FE: 200 JSON { success, data } + Set-Cookie(campusloop_token)
+  FE->>FE: Persist token in localStorage & hydrate AuthContext
+  FE->>API: Subsequent request with Authorization Bearer + Cookie
+  API-->>FE: Standardized { success, message, data, meta } envelope
+```
+
+### 3. Atomic Seat Reservation Flow
+
+```mermaid
+flowchart TD
+  A["POST /api/registrations/:eventId (student)"] --> B{"Event exists & moderationStatus == approved?"}
+  B -- No --> R1["Return 404 / 403"]
+  B -- Yes --> C{"Status open, within registration window & department eligible?"}
+  C -- No --> R2["Return 400 / 403"]
+  C -- Yes --> D{"Existing active registration?"}
+  D -- Yes --> R3["Return 409 Conflict (unique studentId + eventId)"]
+  D -- No --> E["Event.findOneAndUpdate: $lt registeredCount capacity -> $inc +1"]
+  E -- Null (Full) --> R4["Return 409 Event Full"]
+  E -- Success --> F["Create Registration (pending if requiresApproval else confirmed)"]
+  F -- Save Fails --> G["Rollback Event registeredCount ($inc -1)"]
+  F -- Success --> H["Create in-app Notification & return 201"]
+```
+
+### 4. Production Deployment Topology
+
+```mermaid
+flowchart LR
+  Browser["User Browser"] -- "HTTPS" --> Netlify["Netlify (Next.js 16 + @netlify/plugin-nextjs)"]
+  Browser -- "HTTPS API + Cookies" --> Render["Render Web Service (Express 4 · /api/health)"]
+  Netlify -. "Build-time NEXT_PUBLIC_API_URL" .-> Render
+  Render -- "MONGODB_URI (SRV)" --> Atlas["MongoDB Atlas (Free M0 Cluster)"]
+```
+
+### 5. MongoDB Entity-Relationship Diagram
+
+```mermaid
+erDiagram
+  USER ||--o{ EVENT : "organizes (organizerId)"
+  USER ||--o{ REGISTRATION : "submits (studentId)"
+  EVENT ||--o{ REGISTRATION : "receives (eventId)"
+  USER ||--o{ NOTIFICATION : "receives (userId)"
+  EVENT ||--o{ NOTIFICATION : "triggers (relatedEventId)"
+
+  USER {
+    ObjectId _id PK
+    string fullName
+    string email UK
+    string USN
+    string department
+    string role
+    string accountStatus
+  }
+  EVENT {
+    ObjectId _id PK
+    string title
+    string category
+    date date
+    string venue
+    number capacity
+    number registeredCount
+    string status
+    string moderationStatus
+    boolean isFeatured
+  }
+  REGISTRATION {
+    ObjectId _id PK
+    ObjectId studentId FK
+    ObjectId eventId FK
+    string registrationStatus
+    string attendanceStatus
+    date attendanceMarkedAt
+  }
+  NOTIFICATION {
+    ObjectId _id PK
+    ObjectId userId FK
+    ObjectId relatedEventId FK
+    string title
+    string type
+    boolean isRead
+  }
+```
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
 
 ---
 
-## Design System: Cobalt Precision
+## 🛠️ Tech Stack
 
-The frontend implements the **CampusLoop — Cobalt Precision** design system (`frontend/app/globals.css`, `frontend/app/layout.tsx`):
+| Layer | Technologies |
+|---|---|
+| **Frontend** | ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=black) `Lenis` `Recharts` `next-themes` `Axios` |
+| **Backend** | ![Node.js](https://img.shields.io/badge/Node.js_20+-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express_4-000000?style=flat-square&logo=express&logoColor=white) `Mongoose 8` `Zod` `JWT` `bcryptjs` `helmet` `cors` `express-rate-limit` `multer` |
+| **Database** | ![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white) Local MongoDB (`127.0.0.1:27017`) in dev, Atlas M0 in production |
+| **Hosting** | ![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white) ![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=white) |
 
-- **Dual-Mode Palette**:
-  - **Light Mode**: `#F7F8FC` paper canvas, `#FFFFFF` elevated surfaces, `#111827` primary ink, `#0048AA` / `#0B5FD8` Cobalt primary, `#06B6D4` Cyan accent.
-  - **Dark Mode**: `#0B0F1A` deep navy canvas (never pure black), `#111726` / `#161E30` layered surfaces, `#F1F5F9` ink, `#86A9FF` / `#0B5FD8` Cobalt, `#22D3EE` Cyan accent.
-- **Three-Font Typographic Hierarchy**:
-  - **Display & Headings**: `Space Grotesk` (`--font-display`) with `-0.02em` tight tracking.
-  - **Body & UI**: `IBM Plex Sans` (`--font-body`).
-  - **Metrics, USNs, Dates & Badges**: `JetBrains Mono` (`--font-outlier`) with mandatory `tabular-nums`.
-- **Signature Architectural Motifs**:
-  - **Chamfered Corners**: `.chamfer-card` (`14px` top-right 45° notch) and `.chamfer-sm` (`8px` notch) via `clip-path`.
-  - **Dot-Grid Canvas & Hero Glow**: `24px` `.bg-dot-grid` background texture paired with `.hero-glow` radial cobalt illumination.
-  - **Dashboard Shell (`DashboardShell.jsx`)**: Collapsible `240px` / `72px` left sidebar, mobile slide-over drawer, and sticky `64px` top bar with live `⌘K` Command Palette (`CommandPalette.jsx`), unread notification badge, theme switcher (`next-themes`), and role pill.
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
 
 ---
 
-## Core Features & Internal Mechanics
+## 📚 API, Routes, Models & Environment Reference
 
-### 1. Authentication & Role-Based Access Control (RBAC)
-- **Roles**: `student`, `organizer`, and `admin`.
-- **Public Self-Registration**: Students register via `/register` (`POST /api/auth/register`). Privileged accounts (`organizer`, `admin`) can only be provisioned by an administrator via `POST /api/users/organizers` to prevent unauthorized event publishing.
-- **Rate Limiting**: `POST /api/auth/login` and `POST /api/auth/register` are protected by `express-rate-limit` (max 40 requests per 15-minute window).
-- **Route Guards**: `ProtectedRoute.jsx` checks `AuthContext` loading/role state on the client and redirects unauthenticated or unauthorized users; `authenticate` and `authorize(...roles)` enforce token validity, `accountStatus === 'active'`, and role permissions on the server.
+<details>
+<summary><strong>🔌 Full REST API Reference (Base URL: <code>/api</code>)</strong></summary>
 
-### 2. Atomic Seat Reservation & Registration Lifecycle
-Implemented in `backend/controllers/registrationController.js`:
-1. Validates event existence, `moderationStatus === 'approved'`, open status (`published` or `registration_open`), registration window (`registrationStart` ≤ `now` ≤ `registrationDeadline`), and `eligibleDepartments` (returns `403` if restricted).
-2. Prevents duplicate active registrations via both a query check and a compound unique index `{ studentId: 1, eventId: 1 }` on `Registration`.
-3. **Atomic Capacity Enforcement**: Executes `Event.findOneAndUpdate` with `$expr: { $lt: ['$registeredCount', '$capacity'] }` and `$inc: { registeredCount: 1 }`. Under concurrent load, MongoDB guarantees seats cannot be overbooked.
-4. **Approval & Rollback**: Sets `registrationStatus` to `'pending'` if `event.requiresApproval` is `true`, otherwise `'confirmed'`. If saving the `Registration` document fails, `registeredCount` is immediately rolled back (`$inc: { registeredCount: -1 }`).
-5. **Re-registration & Notifications**: Cancelled registrations can be re-claimed cleanly, and every registration automatically creates an in-app `Notification` record for the student.
-
-### 3. Event Management, Search & Moderation
-- **Categories**: `Technical Events`, `Hackathons`, `Workshops`, `Cultural Events`, `Sports`, `Seminars`, `Competitions`, `Academic Events`, `Entrepreneurship Events`, `Other Campus Activities`.
-- **Lifecycle Statuses**: `draft` → `published` / `registration_open` → `registration_closed` → `ongoing` → `completed` / `cancelled`.
-- **Full-Text & Faceted Filtering**: Indexed on `{ title: 'text', description: 'text', venue: 'text' }`, `{ status: 1, date: 1 }`, `{ category: 1, department: 1 }`, and `{ organizerId: 1 }`.
-- **Admin Governance**: Administrators can approve/reject events (`moderationStatus`), star flagship listings (`isFeatured`), and toggle user `accountStatus` (`active` / `deactivated`).
-
-### 4. Attendance Check-In, CSV Export & Broadcast Announcements
-- **Check-In**: Organizers mark confirmed participants as `present` or `absent` (`PATCH /api/attendance/:registrationId`), which updates `attendanceMarkedAt` and recalculates turnout gauges in real time.
-- **Responsive Mobile Check-In**: On mobile viewports (`< md`), `/dashboard/organizer/events/[id]/participants` switches from the desktop data table to compact check-in cards with one-tap `Present` / `Absent` pills.
-- **CSV Export**: Generates and downloads an RFC-escaped CSV roster (`Name`, `USN`, `Email`, `Department`, `Year`, `Registration Status`, `Attendance`) directly in the browser.
-- **Broadcast Announcements**: `POST /api/notifications/announce/:eventId` delivers targeted in-app notifications to registered participants.
-
-### 5. Live Telemetry & Analytics
-- **Landing Page Telemetry**: Aggregates live seat utilization across campus events into the `RadialGauge` component alongside `GET /api/analytics/public`.
-- **Organizer Console**: Displays 6 KPI cards, `Overall Attendance Rate` `RadialGauge`, and a Cobalt-to-Cyan gradient `Recharts` bar chart (`Registrations by Event`).
-- **Admin Console & Analytics**: Displays 8 platform KPIs, `Active Publication Ratio` gauge, `Monthly Event Creation` line chart, `Category Distribution` bar chart, and `User Growth` bar chart.
-
----
-
-## Role-Based Portals & Frontend Routes (21 Pages)
-
-| Scope | Route | File | Purpose |
-|---|---|---|---|
-| **Public** | `/` | `frontend/app/page.tsx` | 12-section GSAP & Lenis landing page (Hero, Telemetry, Categories, RoleCards, PortalPreview, FAQ) |
-| **Public** | `/landing-preview` | `frontend/app/(landing-preview)/landing-preview/page.tsx` | Dedicated landing page preview route |
-| **Public** | `/events` | `frontend/app/events/page.jsx` | Full searchable/filterable event directory with pagination |
-| **Public** | `/events/[id]` | `frontend/app/events/[id]/page.jsx` | Event details, schedule, eligibility, seat meter & one-click registration |
-| **Public** | `/about` | `frontend/app/about/page.jsx` | Platform overview & organizer provisioning guide |
-| **Public** | `/login` | `frontend/app/login/page.jsx` | Portal sign-in with quick-fill development demo buttons |
-| **Public** | `/register` | `frontend/app/register/page.jsx` | Student account registration |
-| **Student** | `/dashboard/student` | `frontend/app/dashboard/student/page.jsx` | KPI sparklines, upcoming registered events, notifications, open events |
-| **Student** | `/dashboard/student/registrations` | `frontend/app/dashboard/student/registrations/page.jsx` | Manage active registrations & cancel seats |
-| **Student** | `/dashboard/student/history` | `frontend/app/dashboard/student/history/page.jsx` | Completed events & verified attendance record |
-| **Student** | `/dashboard/student/notifications` | `frontend/app/dashboard/student/notifications/page.jsx` | In-app notification center (mark read / mark all read) |
-| **Student** | `/dashboard/student/profile` | `frontend/app/dashboard/student/profile/page.jsx` | View & update student profile details |
-| **Organizer** | `/dashboard/organizer` | `frontend/app/dashboard/organizer/page.jsx` | 6 KPIs, Attendance Rate gauge, Registrations chart, Your Events table |
-| **Organizer** | `/dashboard/organizer/events/new` | `frontend/app/dashboard/organizer/events/new/page.jsx` | Create a new campus event (with banner upload & schedule items) |
-| **Organizer** | `/dashboard/organizer/events/[id]/edit` | `frontend/app/dashboard/organizer/events/[id]/edit/page.jsx` | Edit existing event details & capacity |
-| **Organizer** | `/dashboard/organizer/events/[id]/participants` | `frontend/app/dashboard/organizer/events/[id]/participants/page.jsx` | Approvals, live Present/Absent check-in, CSV export & announcements |
-| **Organizer** | `/dashboard/organizer/profile` | `frontend/app/dashboard/organizer/profile/page.jsx` | View & update organizer profile |
-| **Admin** | `/dashboard/admin` | `frontend/app/dashboard/admin/page.jsx` | 8 platform KPIs, quick governance links & Category Distribution chart |
-| **Admin** | `/dashboard/admin/users` | `frontend/app/dashboard/admin/users/page.jsx` | List users, provision organizers/admins & toggle active status |
-| **Admin** | `/dashboard/admin/events` | `frontend/app/dashboard/admin/events/page.jsx` | Moderate events, toggle Featured status & remove listings |
-| **Admin** | `/dashboard/admin/analytics` | `frontend/app/dashboard/admin/analytics/page.jsx` | Publication ratio, monthly event creation, category & user growth charts |
-
----
-
-## REST API Reference & Response Contract
-
-Base URL: `http://localhost:5000/api`
+Standardized response envelope (`backend/utils/apiResponse.js`):
+- **Success:** `{ "success": true, "message": "...", "data": { ... }, "meta": { ... } }` (`data` and `meta` omitted when `null`)
+- **Error:** `{ "success": false, "message": "...", "details": [...] }` with HTTP `400`, `401`, `403`, `404`, `409`, `429`
 
 | Group | Method & Endpoint | Access | Description |
 |---|---|---|---|
@@ -190,94 +368,114 @@ Base URL: `http://localhost:5000/api`
 | **Analytics** | `GET /analytics/admin` | `admin` | Platform-wide KPIs, monthly & category trends |
 | **Upload** | `POST /upload` | `student`, `organizer`, `admin` | Upload JPEG/PNG/WebP image (max 5 MB) to `/uploads` |
 
----
+</details>
 
-## MongoDB Data Models & Indexes
+<details>
+<summary><strong>🗺️ All 21 Frontend Routes (Next.js App Router)</strong></summary>
 
-- **`User` (`backend/models/User.js`)**: `fullName`, `email` (unique, lowercase), `passwordHash` (`select: false`), `USN` (uppercase), `department`, `year`, `role` (`student` | `organizer` | `admin`), `profileImage`, `accountStatus` (`active` | `deactivated`). Indexed on `{ role, accountStatus }` and `{ department }`.
-- **`Event` (`backend/models/Event.js`)**: `title`, `description`, `objectives`, `category`, `bannerImage`, `date`, `startTime`, `endTime`, `venue`, `department`, `organizerId` (ref `User`), `registrationStart`, `registrationDeadline`, `capacity` (`1..10000`), `registeredCount`, `eligibility`, `eligibleDepartments`, `schedule` (`[{ time, activity }]`), `contactInformation`, `status`, `requiresApproval`, `isFeatured`, `moderationStatus`. Indexed on `{ status, date }`, `{ category, department }`, `{ organizerId }`, and text index on `title`, `description`, `venue`.
-- **`Registration` (`backend/models/Registration.js`)**: `studentId` (ref `User`), `eventId` (ref `Event`), `registeredAt`, `registrationStatus` (`pending` | `confirmed` | `rejected` | `cancelled`), `attendanceStatus` (`not_marked` | `present` | `absent`), `attendanceMarkedAt`. Compound unique index `{ studentId, eventId }` plus `{ eventId, registrationStatus }` and `{ studentId, registrationStatus }`.
-- **`Notification` (`backend/models/Notification.js`)**: `userId` (ref `User`), `title`, `message`, `type`, `relatedEventId` (ref `Event`), `isRead`. Indexed on `{ userId, isRead, createdAt: -1 }`.
+| Scope | Route | File | Purpose |
+|---|---|---|---|
+| **Public** | `/` | `frontend/app/page.tsx` | 12-section GSAP & Lenis landing page (Hero, Telemetry, Categories, RoleCards, PortalPreview, FAQ) |
+| **Public** | `/landing-preview` | `frontend/app/(landing-preview)/landing-preview/page.tsx` | Dedicated landing page preview route |
+| **Public** | `/events` | `frontend/app/events/page.jsx` | Full searchable/filterable event directory with pagination |
+| **Public** | `/events/[id]` | `frontend/app/events/[id]/page.jsx` | Event details, schedule, eligibility, seat meter & one-click registration |
+| **Public** | `/about` | `frontend/app/about/page.jsx` | Platform overview & organizer provisioning guide |
+| **Public** | `/login` | `frontend/app/login/page.jsx` | Portal sign-in with quick-fill development demo buttons |
+| **Public** | `/register` | `frontend/app/register/page.jsx` | Student account registration |
+| **Student** | `/dashboard/student` | `frontend/app/dashboard/student/page.jsx` | KPI sparklines, upcoming registered events, notifications, open events |
+| **Student** | `/dashboard/student/registrations` | `frontend/app/dashboard/student/registrations/page.jsx` | Manage active registrations & cancel seats |
+| **Student** | `/dashboard/student/history` | `frontend/app/dashboard/student/history/page.jsx` | Completed events & verified attendance record |
+| **Student** | `/dashboard/student/notifications` | `frontend/app/dashboard/student/notifications/page.jsx` | In-app notification center (mark read / mark all read) |
+| **Student** | `/dashboard/student/profile` | `frontend/app/dashboard/student/profile/page.jsx` | View & update student profile details |
+| **Organizer** | `/dashboard/organizer` | `frontend/app/dashboard/organizer/page.jsx` | 6 KPIs, Attendance Rate gauge, Registrations chart, Your Events table |
+| **Organizer** | `/dashboard/organizer/events/new` | `frontend/app/dashboard/organizer/events/new/page.jsx` | Create a new campus event (with banner upload & schedule items) |
+| **Organizer** | `/dashboard/organizer/events/[id]/edit` | `frontend/app/dashboard/organizer/events/[id]/edit/page.jsx` | Edit existing event details & capacity |
+| **Organizer** | `/dashboard/organizer/events/[id]/participants` | `frontend/app/dashboard/organizer/events/[id]/participants/page.jsx` | Approvals, live Present/Absent check-in, CSV export & announcements |
+| **Organizer** | `/dashboard/organizer/profile` | `frontend/app/dashboard/organizer/profile/page.jsx` | View & update organizer profile |
+| **Admin** | `/dashboard/admin` | `frontend/app/dashboard/admin/page.jsx` | 8 platform KPIs, quick governance links & Category Distribution chart |
+| **Admin** | `/dashboard/admin/users` | `frontend/app/dashboard/admin/users/page.jsx` | List users, provision organizers/admins & toggle active status |
+| **Admin** | `/dashboard/admin/events` | `frontend/app/dashboard/admin/events/page.jsx` | Moderate events, toggle Featured status & remove listings |
+| **Admin** | `/dashboard/admin/analytics` | `frontend/app/dashboard/admin/analytics/page.jsx` | Publication ratio, monthly event creation, category & user growth charts |
 
----
+</details>
 
-## Repository Structure
+<details>
+<summary><strong>🗄️ MongoDB Data Models &amp; Indexes</strong></summary>
 
-```text
-Campus-Loop/
-├── backend/                     # Express 4 + Mongoose 8 REST API (:5000)
-│   ├── config/db.js             # MongoDB connection setup
-│   ├── controllers/             # Auth, User, Event, Registration, Attendance, Notification, Analytics
-│   ├── middleware/              # JWT auth/RBAC, body sanitizer, global errorHandler
-│   ├── models/                  # Mongoose schemas & indexes
-│   ├── routes/                  # Express route modules (/api/*)
-│   ├── scripts/                 # seed.js & verify-api.js
-│   ├── uploads/                 # Static image uploads served at /uploads
-│   ├── utils/apiResponse.js     # AppError, sendSuccess, asyncHandler
-│   ├── validators/schemas.js    # Zod request validation schemas
-│   ├── app.js                   # Express app & middleware pipeline
-│   ├── server.js                # HTTP server entrypoint
-│   └── package.json
-│
-├── frontend/                    # Next.js 16 App Router + Tailwind v4 (:3000)
-│   ├── app/                     # 21 pages across public, student, organizer, and admin routes
-│   │   ├── globals.css          # Cobalt Precision tokens, .chamfer-card, .bg-dot-grid
-│   │   └── layout.tsx           # Space Grotesk + IBM Plex Sans + JetBrains Mono + Providers
-│   ├── components/
-│   │   ├── common/              # AsciiField, CometDialPanel, CommandPalette (⌘K), ProtectedRoute, RadialGauge, StatusBadge
-│   │   ├── events/              # EventCard
-│   │   ├── forms/               # EventForm
-│   │   ├── landing/             # 12-section landing UI (Hero, Telemetry, LightRays, SideRays, SmoothScroll, etc.)
-│   │   ├── layout/              # Navbar, Footer, DashboardShell, DashboardNav
-│   │   ├── ui/                  # Base UI / shadcn primitives (grid-pulse)
-│   │   └── CometDial.jsx        # Interactive CometDial widget
-│   ├── context/AuthContext.jsx  # Client session state & token persistence
-│   ├── lib/                     # Axios client (api.js), constants.js, utils.ts
-│   ├── .env.example             # Sample environment variables template
-│   └── package.json
-│
-├── .gitignore
-└── README.md
+- **`User` (`backend/models/User.js`):** `fullName`, `email` (unique, lowercase), `passwordHash` (`select: false`), `USN` (uppercase), `department`, `year`, `role` (`student` | `organizer` | `admin`), `profileImage`, `accountStatus` (`active` | `deactivated`). Indexed on `{ role, accountStatus }` and `{ department }`.
+- **`Event` (`backend/models/Event.js`):** `title`, `description`, `objectives`, `category`, `bannerImage`, `date`, `startTime`, `endTime`, `venue`, `department`, `organizerId` (ref `User`), `registrationStart`, `registrationDeadline`, `capacity` (`1..10000`), `registeredCount`, `eligibility`, `eligibleDepartments`, `schedule` (`[{ time, activity }]`), `contactInformation`, `status`, `requiresApproval`, `isFeatured`, `moderationStatus`. Indexed on `{ status, date }`, `{ category, department }`, `{ organizerId }`, and text index on `title`, `description`, `venue`.
+- **`Registration` (`backend/models/Registration.js`):** `studentId` (ref `User`), `eventId` (ref `Event`), `registeredAt`, `registrationStatus` (`pending` | `confirmed` | `rejected` | `cancelled`), `attendanceStatus` (`not_marked` | `present` | `absent`), `attendanceMarkedAt`. Compound unique index `{ studentId, eventId }` plus `{ eventId, registrationStatus }` and `{ studentId, registrationStatus }`.
+- **`Notification` (`backend/models/Notification.js`):** `userId` (ref `User`), `title`, `message`, `type`, `relatedEventId` (ref `Event`), `isRead`. Indexed on `{ userId, isRead, createdAt: -1 }`.
+
+</details>
+
+<details>
+<summary><strong>🔐 Environment Variables (Placeholders)</strong></summary>
+
+**`backend/.env`** (or Render Environment Variables):
+```env
+PORT=5000 # Automatically injected by Render in production
+NODE_ENV=development # Use "production" on Render
+MONGODB_URI=mongodb+srv://<username>:<url_encoded_password>@<cluster>.mongodb.net/campusloop?retryWrites=true&w=majority
+JWT_SECRET=<replace_with_a_long_random_secret>
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:3000 # Comma-separated CORS allowlist, no trailing slash (e.g. https://campus-loop-x.netlify.app)
 ```
 
+**`frontend/.env.local`** (or Netlify Environment Variables):
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000/api # Must end in /api (baked in at build time)
+NODE_VERSION=20 # Set in Netlify build environment
+```
+
+</details>
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
 ---
 
-## Local Setup, Scripts & Demo Accounts
+## ⚡ Quick Start (Local Development)
 
 ### Prerequisites
-- **Node.js** 20+ and **npm**
-- **MongoDB** running locally on `mongodb://127.0.0.1:27017`
+- **Node.js 20+** and **npm**
+- **MongoDB** running locally (`mongodb://127.0.0.1:27017`) or a **MongoDB Atlas** cluster
 
-### Environment Variables
+### 1. Clone & Configure Environment
 
-**`backend/.env`**
-```env
-PORT=5000
-NODE_ENV=development
-MONGODB_URI=mongodb://127.0.0.1:27017/campusloop
-JWT_SECRET=your_jwt_secret_here
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:3000
-```
-
-**`frontend/.env.local`**
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-```
-
-### 1. Start the Backend API (`http://localhost:5000`)
+**Windows PowerShell:**
 ```powershell
+git clone https://github.com/Harshy-cmd/Campus-Loop.git
+cd Campus-Loop
+
+# Create backend/.env and frontend/.env.local using the templates in the Environment Variables section above
+```
+
+**macOS / Linux:**
+```bash
+git clone https://github.com/Harshy-cmd/Campus-Loop.git
+cd Campus-Loop
+
+cp frontend/.env.example frontend/.env.local
+# Create backend/.env with MONGODB_URI, JWT_SECRET, JWT_EXPIRES_IN=7d, CLIENT_URL=http://localhost:3000
+```
+
+### 2. Start the Backend API (`http://localhost:5000`)
+
+**Windows PowerShell / macOS / Linux:**
+```bash
 cd backend
 npm install
 npm run seed      # Clears & seeds demo users, events, registrations & notifications
-npm run dev       # Starts nodemon server.js (or `npm start` for node server.js)
+npm run dev       # Starts nodemon server.js (use `npm start` for production)
 ```
 
 Other backend scripts:
 - `npm run test:api` — Runs `scripts/verify-api.js` API verification suite.
 
-### 2. Start the Frontend Web App (`http://localhost:3000`)
-```powershell
+### 3. Start the Frontend Web App (`http://localhost:3000`)
+
+**Windows PowerShell / macOS / Linux:**
+```bash
 cd frontend
 npm install
 npm run dev       # Starts Next.js 16 dev server (Turbopack)
@@ -290,9 +488,150 @@ Other frontend scripts:
 - `npm run build` — Creates optimized production build (`next build`)
 - `npm run start` — Starts production Next.js server
 
-### Development Demo Accounts (from `backend/scripts/seed.js`)
-| Role | Email | Password |
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 🚀 Deployment Guide (Netlify + Render + Atlas)
+
+Production runs across three managed tiers: **Netlify** (frontend), **Render** (Express API), and **MongoDB Atlas** (free M0 cluster).
+
+### 1. Database — MongoDB Atlas (M0)
+1. Create a free **M0** cluster on MongoDB Atlas and a database user with read/write access.
+2. Allow network access (`0.0.0.0/0` for Render's dynamic IPs).
+3. Copy the SRV connection string and include the database name `campusloop`:
+   ```text
+   mongodb+srv://<username>:<url_encoded_password>@<cluster>.mongodb.net/campusloop?retryWrites=true&w=majority
+   ```
+4. Seed the Atlas database once from your local `/backend` directory:
+   ```bash
+   MONGODB_URI="mongodb+srv://<username>:<url_encoded_password>@<cluster>.mongodb.net/campusloop?retryWrites=true&w=majority" npm run seed
+   ```
+
+### 2. Backend — Render Web Service
+- **Root Directory:** `backend`
+- **Build Command:** `npm install`
+- **Start Command:** `npm start`
+- **Health Check Path:** `/api/health`
+- **Environment Variables:** `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL=https://campus-loop-x.netlify.app` (`PORT` is injected automatically by Render).
+
+> [!WARNING]
+> **Ephemeral Uploads on Render:** Render's free-tier filesystem is ephemeral—files uploaded to `backend/uploads/` via `POST /api/upload` are lost when the service restarts or redeploys. For persistent media storage, integrate **Cloudinary** or **Amazon S3**.
+
+### 3. Frontend — Netlify
+The repository includes a root [`netlify.toml`](netlify.toml) configured for the monorepo:
+```toml
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+```
+- Set **Environment Variables** in Netlify:
+  - `NEXT_PUBLIC_API_URL=https://campusloop-api-ftw3.onrender.com/api`
+  - `NODE_VERSION=20`
+
+> [!IMPORTANT]
+> `NEXT_PUBLIC_API_URL` **must end in `/api`** and is **baked into the client bundle at build time**. After adding or changing it in Netlify, trigger **Clear cache and deploy site** so Next.js rebuilds with the new value.
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely Cause | Fix |
 |---|---|---|
-| **Student** | `student@campusloop.edu` | `Student@1234` |
-| **Organizer** | `organizer@campusloop.edu` | `Organizer@1234` |
-| **Admin** | `admin@campusloop.edu` | `Admin@1234` |
+| **MongoDB `bad auth : authentication failed`** | Wrong Atlas username/password, leftover `<>` angle brackets, or unescaped special characters (`@`, `:`, `/`, `#`) in the password | Remove `<>` around credentials, verify the Atlas Database User password, and URL-encode special characters in `MONGODB_URI` |
+| **CORS error in browser console** | `CLIENT_URL` on Render does not match the Netlify origin or has a trailing slash | Set `CLIENT_URL=https://campus-loop-x.netlify.app` (no trailing `/`, comma-separated if multiple origins) |
+| **Netlify 404 on routes / refresh** | Missing `netlify.toml` or incorrect `publish` directory | Ensure root `netlify.toml` is present with `base = "frontend"`, `publish = ".next"`, and `@netlify/plugin-nextjs` enabled |
+| **Deployed app calls `localhost:5000`** | `NEXT_PUBLIC_API_URL` was missing or wrong when Netlify ran `npm run build` | Set `NEXT_PUBLIC_API_URL=https://campusloop-api-ftw3.onrender.com/api` in Netlify and trigger a fresh deploy with cache cleared |
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 📁 Repository Structure
+
+```text
+Campus-Loop/
+├── backend/                     # Express 4 + Mongoose 8 REST API (:5000)
+│   ├── config/                  # MongoDB connection setup (db.js)
+│   ├── controllers/             # Auth, User, Event, Registration, Attendance, Notification, Analytics
+│   ├── middleware/              # JWT auth/RBAC, body sanitizer, global errorHandler
+│   ├── models/                  # Mongoose schemas & indexes (User, Event, Registration, Notification)
+│   ├── routes/                  # Express route modules (/api/*)
+│   ├── scripts/                 # Database seeder (seed.js) & API verification (verify-api.js)
+│   ├── uploads/                 # Static image uploads served at /uploads
+│   ├── utils/                   # AppError, sendSuccess, asyncHandler (apiResponse.js)
+│   ├── validators/              # Zod request validation schemas (schemas.js)
+│   ├── app.js                   # Express app & security/middleware pipeline
+│   ├── server.js                # HTTP server entrypoint
+│   └── package.json
+├── frontend/                    # Next.js 16 App Router + Tailwind CSS v4 (:3000)
+│   ├── app/                     # 21 pages across public, student, organizer, and admin routes
+│   ├── components/
+│   │   ├── common/              # AsciiField, CometDialPanel, CommandPalette (⌘K), ProtectedRoute, RadialGauge, StatusBadge
+│   │   ├── events/              # EventCard
+│   │   ├── forms/               # EventForm
+│   │   ├── landing/             # 12-section GSAP + Lenis landing components
+│   │   ├── layout/              # Navbar, Footer, DashboardShell, DashboardNav
+│   │   └── ui/                  # Base UI / shadcn primitives
+│   ├── context/                 # Client session state & token persistence (AuthContext.jsx)
+│   ├── lib/                     # Axios client (api.js), constants, utilities
+│   ├── .env.example             # Sample environment variables template
+│   └── package.json
+├── netlify.toml                 # Netlify monorepo build & @netlify/plugin-nextjs config
+├── .gitignore                   # Excludes node_modules, .next, build artifacts, and .env* files
+└── README.md
+```
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 🔒 Security Architecture
+
+- **JWT + HTTP-Only Cookies:** `POST /api/auth/login` and `/api/auth/register` sign a JWT (`JWT_EXPIRES_IN=7d`), return it for `Authorization: Bearer` headers, and set an HTTP-only `campusloop_token` cookie.
+- **Role-Based Access Control (RBAC):** `authenticate` and `authorize(...roles)` verify token validity, enforce `accountStatus === 'active'`, and restrict privileged routes (`organizer`, `admin`). `ProtectedRoute.jsx` guards client dashboard routes.
+- **Rate Limiting:** `express-rate-limit` caps `POST /api/auth/login` and `POST /api/auth/register` at **40 requests per 15-minute window**.
+- **NoSQL Injection Sanitization:** `sanitizeBody` (`backend/middleware/sanitize.js`) recursively strips keys starting with `$` or containing `.` and trims all string inputs.
+- **Hardened HTTP Headers & CORS:** `helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } })` secures headers, `express.json({ limit: '1mb' })` bounds payload sizes, and `cors` strictly checks `CLIENT_URL` with `credentials: true`.
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 🗺️ Roadmap, Contributing & License
+
+### Roadmap
+- [x] Atomic seat reservation with MongoDB `$expr` capacity guard & rollback
+- [x] Role-based portals (Student, Organizer, Admin) with `Cobalt Precision` UI
+- [x] Live check-in, CSV roster export, and broadcast notifications
+- [x] Production deployment on Netlify + Render + MongoDB Atlas
+- [ ] Persistent media storage integration (Cloudinary / S3) for event banners
+- [ ] QR-code ticket generation & scanner check-in
+
+### Contributing
+1. Fork the repository and create a feature branch: `git checkout -b feat/your-feature`
+2. Follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`)
+3. Run checks before opening a PR (`npm run typecheck`, `npm run lint` in `frontend/`, and `npm run test:api` in `backend/`)
+4. Open a Pull Request against `main`
+
+### License
+<!-- TODO: Add a LICENSE file (e.g. MIT) to the repository root and confirm the license name below. -->
+Distributed under the **MIT License**. See `LICENSE` for more information.
+
+### Acknowledgements
+Built with [Next.js](https://nextjs.org/), [Express](https://expressjs.com/), [MongoDB](https://www.mongodb.com/), [Tailwind CSS](https://tailwindcss.com/), [GSAP](https://gsap.com/), [Lenis](https://lenis.darkroom.engineering/), and [Recharts](https://recharts.org/).
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+<div align="center">
+  <p>Built with precision by <a href="https://github.com/Harshy-cmd"><strong>Harshy-cmd</strong></a></p>
+  <p>⭐ If you find CampusLoop useful, please consider <a href="https://github.com/Harshy-cmd/Campus-Loop"><strong>starring this repository</strong></a>!</p>
+</div>
