@@ -65,11 +65,8 @@ CampusLoop is a full-stack, role-based campus operations platform built with **N
 
 ## 📸 Screenshots & Preview
 
-<!-- TODO: Capture screenshots and a short GIF demo, save them under docs/assets/ (or frontend/public/docs/), and replace the placeholder links below. -->
-
 <div align="center">
-  <!-- TODO: Replace with a real GIF recording of event discovery -> registration -> check-in -->
-  <p><em>🎬 Demo GIF Placeholder — <code>&lt;!-- TODO: Add docs/assets/demo.gif --&gt;</code></em></p>
+  <img src="docs/assets/demo.gif" alt="CampusLoop Walkthrough Demo" width="800" />
 </div>
 
 <details open>
@@ -79,37 +76,31 @@ CampusLoop is a full-stack, role-based campus operations platform built with **N
   <tr>
     <td align="center" width="50%">
       <strong>Landing Page (Light Mode)</strong><br />
-      <!-- TODO: Add screenshot -->
-      <code>&lt;!-- TODO: docs/assets/landing-light.png --&gt;</code>
+      <img src="docs/assets/landing-light.png" alt="Landing Page Light Mode" />
     </td>
     <td align="center" width="50%">
       <strong>Landing Page (Dark Mode)</strong><br />
-      <!-- TODO: Add screenshot -->
-      <code>&lt;!-- TODO: docs/assets/landing-dark.png --&gt;</code>
+      <img src="docs/assets/landing-dark.png" alt="Landing Page Dark Mode" />
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <strong>Student Dashboard</strong><br />
-      <!-- TODO: Add screenshot -->
-      <code>&lt;!-- TODO: docs/assets/student-dashboard.png --&gt;</code>
+      <img src="docs/assets/student-dashboard.png" alt="Student Dashboard" />
     </td>
     <td align="center" width="50%">
       <strong>Organizer Dashboard &amp; Check-In</strong><br />
-      <!-- TODO: Add screenshot -->
-      <code>&lt;!-- TODO: docs/assets/organizer-dashboard.png --&gt;</code>
+      <img src="docs/assets/organizer-dashboard.png" alt="Organizer Dashboard and Check-In" />
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <strong>Admin Governance &amp; Analytics</strong><br />
-      <!-- TODO: Add screenshot -->
-      <code>&lt;!-- TODO: docs/assets/admin-analytics.png --&gt;</code>
+      <img src="docs/assets/admin-analytics.png" alt="Admin Governance and Analytics" />
     </td>
     <td align="center" width="50%">
       <strong>Mobile Participant Check-In (&lt; md)</strong><br />
-      <!-- TODO: Add screenshot -->
-      <code>&lt;!-- TODO: docs/assets/mobile-checkin.png --&gt;</code>
+      <img src="docs/assets/mobile-checkin.png" alt="Mobile Participant Check-In" />
     </td>
   </tr>
 </table>
