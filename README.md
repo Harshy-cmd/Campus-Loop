@@ -555,12 +555,22 @@ Campus-Loop/
 │   ├── models/                  # Mongoose schemas & indexes (User, Event, Registration, Notification)
 │   ├── routes/                  # Express route modules (/api/*)
 │   ├── scripts/                 # Database seeder (seed.js) & API verification (verify-api.js)
+│   ├── tests/                   # Jest + Supertest + mongodb-memory-server integration tests
 │   ├── uploads/                 # Static image uploads served at /uploads
 │   ├── utils/                   # AppError, sendSuccess, asyncHandler (apiResponse.js)
 │   ├── validators/              # Zod request validation schemas (schemas.js)
+│   ├── .env.example             # Backend environment variables template
 │   ├── app.js                   # Express app & security/middleware pipeline
 │   ├── server.js                # HTTP server entrypoint
 │   └── package.json
+├── docs/                        # Planning, architecture, testing, deployment & visual assets
+│   ├── assets/                  # Screenshots & walkthrough demo.gif
+│   ├── DATABASE.md              # MongoDB schemas, indexes & CRUD mapping
+│   ├── DEPLOYMENT_CHECKLIST.md  # Pre-viva checklist & troubleshooting
+│   ├── PROJECT_PLAN.md          # Requirements, scope, frontend/backend architecture
+│   ├── PROTOTYPE.md             # 21-route inventory & viva demo script
+│   ├── TEST_CASES.md            # Automated & manual test cases with observed results
+│   └── WORKFLOWS.md             # Role-based user workflows & Mermaid flows
 ├── frontend/                    # Next.js 16 App Router + Tailwind CSS v4 (:3000)
 │   ├── app/                     # 21 pages across public, student, organizer, and admin routes
 │   ├── components/
@@ -569,15 +579,35 @@ Campus-Loop/
 │   │   ├── forms/               # EventForm
 │   │   ├── landing/             # 12-section GSAP + Lenis landing components
 │   │   ├── layout/              # Navbar, Footer, DashboardShell, DashboardNav
-│   │   └── ui/                  # Base UI / shadcn primitives
+│   │   ├── ui/                  # Base UI / shadcn primitives
+│   │   ├── CometDial.jsx        # Interactive CometDial widget & CSS
+│   │   └── theme-provider.tsx   # next-themes provider
 │   ├── context/                 # Client session state & token persistence (AuthContext.jsx)
 │   ├── lib/                     # Axios client (api.js), constants, utilities
+│   ├── tests/                   # Vitest + React Testing Library component tests
+│   ├── vitest.config.mjs        # Vitest configuration
 │   ├── .env.example             # Sample environment variables template
 │   └── package.json
 ├── netlify.toml                 # Netlify monorepo build & @netlify/plugin-nextjs config
-├── .gitignore                   # Excludes node_modules, .next, build artifacts, and .env* files
+├── .gitignore                   # Excludes node_modules, .next, build output, uploads & .env* files
+├── LICENSE                      # MIT License
 └── README.md
 ```
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+## 🎓 Rubric Coverage
+
+| Evaluation Area (Marks) | Evidence & Artifacts |
+|---|---|
+| **1. Prototype & Project Planning (15)** | [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md), [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md), [`docs/PROTOTYPE.md`](docs/PROTOTYPE.md), `docs/assets/*` |
+| **2. Frontend Design, React.js (20)** | `frontend/app/*` (21 App Router pages), `frontend/components/*` (Cobalt Precision UI, `ProtectedRoute`, `CommandPalette`), `frontend/context/AuthContext.jsx` |
+| **3. Backend Implementation, Node.js (20)** | `backend/app.js`, `backend/server.js`, `backend/routes/*`, `backend/controllers/*`, `backend/middleware/*`, `backend/validators/schemas.js`, `backend/.env.example` |
+| **4. Database Integration, MongoDB (15)** | [`docs/DATABASE.md`](docs/DATABASE.md), `backend/config/db.js`, `backend/models/{User,Event,Registration,Notification}.js`, `backend/scripts/seed.js` |
+| **5. Testing & Functionality (15)** | [`docs/TEST_CASES.md`](docs/TEST_CASES.md), `backend/tests/api.test.js` (`npm test`), `backend/scripts/verify-api.js` (`npm run test:api`), `frontend/tests/components.test.jsx` (`npm test`) |
+| **6. Deployment (15)** | [`docs/DEPLOYMENT_CHECKLIST.md`](docs/DEPLOYMENT_CHECKLIST.md), [`netlify.toml`](netlify.toml), live Netlify frontend + Render API + MongoDB Atlas |
 
 <div align="right"><a href="#top">⬆️ Back to top</a></div>
 
