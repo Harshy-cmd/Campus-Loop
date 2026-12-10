@@ -63,9 +63,6 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         reducedMotion: mediaQuery.matches
       };
       setDebugStatus(status);
-      console.log(
-        `[CampusLoop Scroll] Lenis ${status.lenisOk ? '✓' : '✗'} | GSAP ${status.gsapOk ? '✓' : '✗'} | ScrollTrigger: ${status.stCount} | reduced-motion: ${status.reducedMotion ? 'on' : 'off'}`
-      );
     };
 
     const refreshTriggers = () => {

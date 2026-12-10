@@ -28,7 +28,9 @@ export default function AdminEventsPage() {
   }, []);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(() => {
+      load();
+    });
   }, [load]);
 
   const updateModeration = async (eventId, moderationStatus) => {

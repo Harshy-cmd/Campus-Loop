@@ -30,7 +30,13 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    refreshUser();
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) refreshUser();
+    });
+    return () => {
+      active = false;
+    };
   }, [refreshUser]);
 
   const login = async (email, password) => {

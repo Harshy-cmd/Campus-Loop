@@ -14,6 +14,7 @@ function EventsContent() {
   const [events, setEvents] = useState([]);
   const [meta, setMeta] = useState({ page: 1, totalPages: 1, total: 0 });
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState(initialCat);
@@ -24,6 +25,7 @@ function EventsContent() {
 
   const fetchEvents = useCallback(async () => {
     setLoading(true);
+    setError('');
     try {
       const params = new URLSearchParams();
       if (search.trim()) params.set('search', search.trim());
@@ -37,15 +39,22 @@ function EventsContent() {
       const res = await api.get(`/events?${params.toString()}`);
       setEvents(res.data?.data?.events || []);
       setMeta(res.data?.meta || { page: 1, totalPages: 1, total: 0 });
-    } catch {
+    } catch (err) {
       setEvents([]);
+      setError(err?.response?.data?.message || 'Unable to load events. Please try again.');
     } finally {
       setLoading(false);
     }
   }, [search, category, department, status, sort, page]);
 
   useEffect(() => {
-    fetchEvents();
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) fetchEvents();
+    });
+    return () => {
+      active = false;
+    };
   }, [fetchEvents]);
 
   const resetFilters = () => {
@@ -194,6 +203,14 @@ function EventsContent() {
           {[1, 2, 3, 4, 5, 6].map(n => (
             <div key={n} className="cut-panel h-72 animate-pulse bg-[var(--color-paper-2)]" />
           ))}
+        </div>
+      ) : error ? (
+        <div role="alert" className="cut-panel mt-8 p-12 text-center">
+          <h2 className="text-xl font-semibold text-red-600 dark:text-red-400">Unable to load events</h2>
+          <p className="mt-2 text-sm text-[var(--color-muted)]">{error}</p>
+          <button type="button" onClick={fetchEvents} className="key-btn mt-5 text-sm">
+            Retry
+          </button>
         </div>
       ) : events.length === 0 ? (
         <div className="cut-panel mt-8 p-12 text-center">

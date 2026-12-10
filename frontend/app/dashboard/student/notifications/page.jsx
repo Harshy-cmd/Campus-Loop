@@ -31,7 +31,9 @@ export default function NotificationsPage() {
   }, []);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(() => {
+      load();
+    });
   }, [load]);
 
   const markRead = async id => {

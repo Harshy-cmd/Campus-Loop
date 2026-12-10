@@ -42,7 +42,9 @@ export default function EventParticipantsPage() {
   }, [id, statusFilter, search]);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(() => {
+      load();
+    });
   }, [load]);
 
   const handleRegistrationStatus = async (regId, registrationStatus) => {

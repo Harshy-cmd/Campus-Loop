@@ -1,7 +1,7 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import CometDial from '@/components/CometDial';
 
 /**
@@ -35,11 +35,11 @@ export default function CometDialPanel({
   onChangeEnd
 }) {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const isDark = mounted && resolvedTheme === 'dark';
   const accent = isDark ? '#6f9eff' : '#265cd6';

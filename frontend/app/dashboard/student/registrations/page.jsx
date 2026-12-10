@@ -27,7 +27,9 @@ export default function MyRegistrationsPage() {
   }, []);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(() => {
+      load();
+    });
   }, [load]);
 
   const handleCancel = async regId => {

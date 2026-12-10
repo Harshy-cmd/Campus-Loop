@@ -67,14 +67,15 @@ export default function CometDial({
   const svgRef = useRef(null);
   const litRef = useRef(null);
   const headRef = useRef(null);
+  const initialValue = clamp(value ?? defaultValue, min, max);
   const comet = useRef([]);
   const figure = useRef(null);
-  const target = useRef(clamp(value ?? defaultValue, min, max));
+  const target = useRef(initialValue);
   const grip = useRef(null);
   const unbind = useRef(null);
   const loop = useRef({ raf: 0, last: 0, v: 0, rPrev: null, text: '', valueText: '' });
   const live = useRef({});
-  const reading = useMotionValue(target.current);
+  const reading = useMotionValue(initialValue);
 
   const range = Math.max(1e-9, max - min);
   const gap = 360 - sweep;
@@ -183,7 +184,6 @@ export default function CometDial({
     }
     L.raf = moving ? requestAnimationFrame(tick) : 0;
   };
-  paintRef.current = paint;
 
   const localPoint = (cx, cy) => {
     const b = svgRef.current.getBoundingClientRect();
@@ -233,7 +233,11 @@ export default function CometDial({
     commit(to, true, { velocity: v, bounce });
     launch(to, bounce, v);
   };
-  live.current = { move, up };
+
+  useEffect(() => {
+    paintRef.current = paint;
+    live.current = { move, up };
+  });
 
   const down = e => {
     if (disabled || grip.current || e.button > 0) return;
@@ -309,7 +313,6 @@ export default function CometDial({
     L.text = '';
     L.valueText = '';
     paintRef.current?.(performance.now());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [min, max, step, sweep, thickness, cometReach, cometWidth, unit]);
   useEffect(() => {
     if (value === undefined || grip.current) return;
@@ -349,8 +352,8 @@ export default function CometDial({
         aria-label={label}
         aria-valuemin={min}
         aria-valuemax={max}
-        aria-valuenow={target.current}
-        aria-valuetext={`${target.current}${unit}`}
+        aria-valuenow={initialValue}
+        aria-valuetext={`${initialValue}${unit}`}
         aria-disabled={disabled || undefined}
         onPointerDown={down}
         onKeyDown={key}

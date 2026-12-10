@@ -45,7 +45,9 @@ export default function EventDetailsPage() {
   }, [id]);
 
   useEffect(() => {
-    loadEvent();
+    Promise.resolve().then(() => {
+      loadEvent();
+    });
   }, [loadEvent]);
 
   const handleRegister = async () => {
@@ -126,6 +128,7 @@ export default function EventDetailsPage() {
           <div className="cut-panel overflow-hidden">
             {bannerUrl ? (
               <div className="aspect-[16/9] w-full border-b border-[var(--color-rule)] bg-[var(--color-paper-2)]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- dynamic user/API banner URLs */}
                 <img src={bannerUrl} alt={event.title} className="h-full w-full object-cover" />
               </div>
             ) : null}

@@ -42,7 +42,9 @@ export default function AdminUsersPage() {
   }, [roleFilter, search]);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(() => {
+      load();
+    });
   }, [load]);
 
   const toggleStatus = async (userId, currentStatus) => {

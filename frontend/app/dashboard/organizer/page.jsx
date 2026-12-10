@@ -50,7 +50,9 @@ export default function OrganizerDashboardPage() {
   }, []);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(() => {
+      load();
+    });
   }, [load]);
 
   const handleStatusChange = async (eventId, nextStatus) => {
